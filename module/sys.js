@@ -37,6 +37,14 @@ async function regGet(key, name) {
   return null;
 }
 
+// abre um programa como o Explorer abriria (ShellExecute): serve para .bat, .lnk e jogos que pedem administrador
+function startByShell(file, args, cwd) {
+  const q = (s) => `'${String(s).replace(/['‘’‚‛]/g, "$&$&")}'`;
+  const list = args.map((a) => (/[\s"]/.test(a) ? `"${String(a).replace(/"/g, '\\"')}"` : a)).join(" ");
+  return run(POWERSHELL, ["-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-Command",
+    `try { Start-Process -FilePath ${q(file)} -WorkingDirectory ${q(cwd)}${list ? ` -ArgumentList ${q(list)}` : ""} -ErrorAction Stop; exit 0 } catch { [Console]::Error.WriteLine($_.Exception.Message); exit 1 }`], { timeout: 120000 });
+}
+
 // tamanho de uma pasta, com limite de tempo (jogos grandes têm dezenas de milhares de arquivos)
 async function dirSize(dir, deadline = Date.now() + 60000) {
   let bytes = 0;
@@ -55,4 +63,4 @@ async function dirSize(dir, deadline = Date.now() + 60000) {
   return bytes;
 }
 
-module.exports = { run, psJson, regGet, dirSize, POWERSHELL };
+module.exports = { run, psJson, regGet, startByShell, dirSize, POWERSHELL };
