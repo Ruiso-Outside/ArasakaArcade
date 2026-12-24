@@ -2,6 +2,7 @@
 // Rockstar, Xbox e os que a pessoa adicionar), com o tempo de jogo contado e estatísticas.
 const fs = require("fs");
 const path = require("path");
+const { readJson, writeJson } = require("./safe-file");
 const http = require("http");
 const crypto = require("crypto");
 const { spawn } = require("child_process");
@@ -17,9 +18,8 @@ const NAMES = { steam: "Steam", epic: "Epic Games", riot: "Riot Games", gog: "GO
 exports.activate = (ctx) => {
   fs.mkdirSync(ctx.dataDir, { recursive: true });
   const PREFS = path.join(ctx.dataDir, "prefs.json"), SIZES = path.join(ctx.dataDir, "tamanhos.json"), ICONS = path.join(ctx.dataDir, "icones");
-  const readJson = (f, d) => { try { return JSON.parse(fs.readFileSync(f, "utf8")); } catch { return d; } };
   let prefs = { games: {}, custom: [], notify: true, keepAlive: false, ...readJson(PREFS, {}) };
-  const savePrefs = () => fs.writeFileSync(PREFS, JSON.stringify(prefs, null, 1));
+  const savePrefs = () => writeJson(PREFS, prefs, 1);
   let sizes = readJson(SIZES, {});
   const store = createStore(ctx.dataDir);
   const uid = () => crypto.randomBytes(5).toString("hex");
