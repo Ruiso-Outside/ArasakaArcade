@@ -328,3 +328,4 @@
 {"pt":"Voltar","en":"Back","es":"Volver","th":"ย้อนกลับ","zh":"返回","ja":"戻る","ko":"뒤로","id":"Kembali","vi":"Quay lại","fr":"Retour","de":"Zurück","ru":"Назад"}
 {"pt":"Xbox","en":"Xbox","es":"Xbox","th":"Xbox","zh":"Xbox","ja":"Xbox","ko":"Xbox","id":"Xbox","vi":"Xbox","fr":"Xbox","de":"Xbox","ru":"Xbox"}
 {"pt":"xbox:","en":"xbox:","es":"xbox:","th":"xbox:","zh":"xbox:","ja":"xbox:","ko":"xbox:","id":"xbox:","vi":"xbox:","fr":"xbox:","de":"xbox:","ru":"xbox:"}
+{"pt":"Não foi possível abrir {0}.","en":"Couldn't open {0}.","es":"No se pudo abrir {0}.","th":"เปิด {0} ไม่ได้","zh":"无法打开 {0}。","ja":"{0} を開けませんでした。","ko":"{0}을(를) 열 수 없습니다.","id":"Tidak dapat membuka {0}.","vi":"Không thể mở {0}.","fr":"Impossible d'ouvrir {0}.","de":"{0} konnte nicht geöffnet werden.","ru":"Не удалось открыть {0}."}

@@ -141,7 +141,15 @@ exports.activate = (ctx) => {
       // Linux: .exe pelo Wine, .sh pelo bash (mesmo sem permissão de execução)
       const [file, args] = process.platform === "win32" ? [L.exe, L.args || []] : /\.exe$/i.test(L.exe) ? ["wine", [L.exe, ...(L.args || [])]]
         : /\.sh$/i.test(L.exe) ? ["bash", [L.exe, ...(L.args || [])]] : [L.exe, L.args || []];
-      spawn(file, args, { cwd: L.cwd || path.dirname(L.exe), detached: true, stdio: "ignore" }).on("error", (e) => ctx.log("não abriu", g.name, e.message)).unref();
+      // .bat, .lnk e jogos que pedem administrador só abrem pelo próprio Windows
+      const byShell = async (e) => {
+        const r = await sys.startByShell(L.exe, L.args || [], L.cwd || path.dirname(L.exe));
+        if (r.code === 0) return;
+        ctx.log("não abriu", g.name, (e && e.message) || "", r.err.slice(0, 300));
+        ctx.host.notify("Jogos", `Não foi possível abrir ${displayName(g)}.`).catch(() => {});
+      };
+      if (process.platform === "win32" && !/\.exe$/i.test(L.exe)) byShell();
+      else spawn(file, args, { cwd: L.cwd || path.dirname(L.exe), detached: true, stdio: "ignore" }).on("error", (e) => { if (process.platform === "win32") byShell(e); else ctx.log("não abriu", g.name, e.message); }).unref();
     } else if (L.folder) ctx.host.openPath(L.folder);
     else throw new Error("Não sei como abrir este jogo");
     ctx.log("abrindo", g.name);
