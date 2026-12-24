@@ -55,7 +55,7 @@ exports.activate = (ctx) => {
     onEnd: (ses) => {
       ctx.emit("live", tracker.now()); pushGames();
       const g = games.find((x) => x.id === ses.g), min = Math.round((ses.e - ses.s) / 60000);
-      if (g && prefs.notify && min >= 10) ctx.host.notify("Recreio", `Você jogou ${fmtMin(min)} de ${displayName(g)}.`).catch(() => {});
+      if (g && prefs.notify && min >= 10) ctx.host.notify("Jogos", `Você jogou ${fmtMin(min)} de ${displayName(g)}.`).catch(() => {});
     },
   });
   const fmtMin = (m) => (m >= 60 ? `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ""}` : `${m} min`);
@@ -217,7 +217,7 @@ exports.activate = (ctx) => {
           } catch (e) { reject(e); }
         });
       });
-      req.on("timeout", () => req.destroy(new Error("O Pulso não respondeu")));
+      req.on("timeout", () => req.destroy(new Error("O Hardware não respondeu")));
       req.on("error", reject); req.end(body);
     });
   }
@@ -255,7 +255,7 @@ exports.activate = (ctx) => {
       games: pub.filter((g) => !g.hidden).map((g) => { const p = stats.perGame[g.id]; return { name: g.name, store: g.launcherName, hours_total: h(p.total), hours_counted_by_piphin: h(p.tracked), last_played: day(p.lastPlayed), size_gb: +(g.size / 1e9).toFixed(1), favorite: g.fav || undefined }; })
         .sort((a, b) => b.hours_total - a.hours_total),
       playing_now: live.map((l) => displayName(find(l.id))),
-      note: "hours_total usa o maior entre o tempo da Steam e o contado pelo Recreio (que conta jogos de qualquer loja enquanto a Central está aberta).",
+      note: "hours_total usa o maior entre o tempo da Steam e o contado pelo Jogos (que conta jogos de qualquer loja enquanto a Central está aberta).",
     };
   });
   ctx.handle("tool:gaming_stats", async () => {

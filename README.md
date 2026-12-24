@@ -1,4 +1,4 @@
-# Recreio
+# Jogos
 
 > Antes chamado **Piphin Jogos**. Os arquivos, pastas e dados continuam com o nome antigo.
 
@@ -23,7 +23,7 @@ Todos os jogos instalados no PC num só lugar, com tempo de jogo, estatísticas 
 
   Jogos sem arte ganham uma capa desenhada com o ícone deles.
 - **Página do jogo**: tempo total, última vez, sessões, maior sessão, espaço no disco e um gráfico dos últimos 30 dias. Também traz a descrição, os gêneros, a nota do Metacritic, as capturas de tela e os requisitos (da loja Steam).
-- **Tempo de jogo de qualquer loja**: enquanto o Hub está aberto, o Recreio vê quais jogos estão rodando e conta as partidas. Também pode:
+- **Tempo de jogo de qualquer loja**: enquanto o Hub está aberto, o Jogos vê quais jogos estão rodando e conta as partidas. Também pode:
   - continuar contando com a janela fechada (opcional)
   - avisar o tempo da partida ao terminar
 
@@ -40,13 +40,13 @@ Todos os jogos instalados no PC num só lugar, com tempo de jogo, estatísticas 
   - **perfil de jogador** com 9 conquistas (Coruja da madrugada, Maratonista, Em chamas...)
 - **O que jogar?**: uma roleta que sorteia entre os seus jogos, com mais chance para os que você não abre há tempo
 - **Espaço**: quanto cada jogo ocupa e quais estão parados há meses (desinstalar pela própria Steam)
-- **Desempenho nas partidas** (com o [Pulso](https://github.com/Ruiso-Outside/ArasakaBiomonitor)): FPS médio, 1% low, temperaturas e o que está segurando o FPS em cada partida, na página do jogo. O Pulso usa o Recreio para ligar o overlay de FPS sozinho quando um jogo abre.
-- **IA**: com o Oráculo, a IA vê seus jogos, estatísticas e o que está sendo jogado agora, e abre um jogo (com a sua confirmação)
+- **Desempenho nas partidas** (com o [Hardware](https://github.com/Ruiso-Outside/ArasakaBiomonitor)): FPS médio, 1% low, temperaturas e o que está segurando o FPS em cada partida, na página do jogo. O Hardware usa o Jogos para ligar o overlay de FPS sozinho quando um jogo abre.
+- **IA**: com a IA local, a IA vê seus jogos, estatísticas e o que está sendo jogado agora, e abre um jogo (com a sua confirmação)
 
-Tudo é só leitura: o Recreio não muda nada nas lojas nem nos jogos.
+Tudo é só leitura: o Jogos não muda nada nas lojas nem nos jogos.
 
 ## Mídia do Hub
-Com a Central 1.7.0 ou mais novo, a página de cada jogo mostra os **prints e gravações** feitos nele com o Instante (pela Mídia do Hub), com o botão **Editar** que abre no Ateliê ou na Película.
+Com a Central 1.7.0 ou mais novo, a página de cada jogo mostra os **prints e gravações** feitos nele com a Captura (pela Mídia do Hub), com o botão **Editar** que abre no Imagens ou no Vídeo.
 
 ## Estrutura
 

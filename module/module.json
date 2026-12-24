@@ -1,12 +1,12 @@
 {
   "id": "jogos",
-  "name": "Recreio",
+  "name": "Jogos",
   "version": "0.0.0",
   "description": "Todos os jogos instalados no PC num só lugar (Steam, Epic, Riot, GOG, Ubisoft, EA, Battle.net, Rockstar, Xbox), com tempo de jogo, estatísticas e sorteio do que jogar.",
   "main": "backend.js",
   "ui": "web/index.html",
   "icon": "icons/jogos.png",
-  "accent": "#b8e07a",
+  "accent": "#2a2fff",
   "minHub": "1.4.0",
   "tools": [
     {
