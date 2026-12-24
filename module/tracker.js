@@ -3,6 +3,7 @@
 // Linux: lê o /proc daqui mesmo. Jogos pelo Proton/Wine rodam como wine64, mas o .exe do jogo aparece nos argumentos.
 const fs = require("fs");
 const path = require("path");
+const { readJson, writeJson } = require("./safe-file");
 const { spawn } = require("child_process");
 const { POWERSHELL } = require("./sys");
 
@@ -33,7 +34,8 @@ function linuxPaths() {
 
 function createTracker({ dataDir, onStart, onEnd, onTick }) {
   const FILE = path.join(dataDir, "sessoes.json");
-  let sessions = []; try { sessions = JSON.parse(fs.readFileSync(FILE, "utf8")).map(({ g, s, e }) => ({ g, s, e })); } catch { /* primeira vez */ }
+  let sessions = readJson(FILE, []);
+  sessions = Array.isArray(sessions) ? sessions.map(({ g, s, e }) => ({ g, s, e })) : [];
   let dirs = []; // [{ id, dir }] (no Windows em minúsculas), com a barra no fim
   const active = new Map(); // id -> { s, last, miss, exes }
   let proc = null, stopped = false, lastSave = 0;
@@ -41,7 +43,7 @@ function createTracker({ dataDir, onStart, onEnd, onTick }) {
   const persist = () => {
     lastSave = Date.now();
     const open = [...active.entries()].map(([g, a]) => ({ g, s: a.s, e: a.last }));
-    try { fs.writeFileSync(FILE, JSON.stringify([...sessions, ...open])); } catch { /* sem disco */ }
+    try { writeJson(FILE, [...sessions, ...open]); } catch { /* sem disco */ }
   };
   function setGames(games) {
     dirs = games.map((g) => ({ id: g.id, dir: key(path.resolve(g.dir)).replace(/[\\/]*$/, SEP) }))
